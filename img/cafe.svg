@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3b2416"/><stop offset="1" stop-color="#a0673a"/></linearGradient>
+<radialGradient id="l" cx=".75" cy=".25" r=".6"><stop offset="0" stop-color="#f3d9a4" stop-opacity=".35"/><stop offset="1" stop-color="#f3d9a4" stop-opacity="0"/></radialGradient></defs>
+<rect width="1600" height="1000" fill="url(#g)"/><rect width="1600" height="1000" fill="url(#l)"/>
+<g fill="none" stroke="#f3d9a4" stroke-opacity=".18" stroke-width="3">
+<path d="M640 560h300v40a150 150 0 0 1-300 0z"/><path d="M940 580a50 50 0 0 1 0 90"/>
+<path d="M720 520c-20-40 20-60 0-100M790 520c-20-40 20-60 0-100M860 520c-20-40 20-60 0-100"/>
+<ellipse cx="790" cy="760" rx="260" ry="26"/></g>
+<text x="800" y="900" font-family="Georgia,serif" font-size="34" fill="#f3d9a4" fill-opacity=".45" text-anchor="middle">Photo café / boissons — à remplacer</text></svg>

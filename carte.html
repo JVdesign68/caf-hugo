@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La carte – Café Hugo Dijon</title>
+<meta name="description" content="Découvrez la carte du Café Hugo à Dijon : petit-déjeuner, spécialités bourguignonnes, plats de brasserie, desserts et vins de Bourgogne.">
+<meta property="og:title" content="La carte – Café Hugo Dijon">
+<meta property="og:description" content="Découvrez la carte du Café Hugo à Dijon : petit-déjeuner, spécialités bourguignonnes, plats de brasserie, desserts et vins de Bourgogne.">
+<meta property="og:image" content="img/hero.svg">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="index.html">Café <span>Hugo</span></a>
+    <button class="burger" aria-label="Ouvrir le menu" aria-expanded="false">&#9776;</button>
+    <nav class="nav" aria-label="Navigation principale">
+      <ul><li><a href="index.html">Accueil</a></li><li><a href="carte.html" aria-current="page">La carte</a></li><li><a href="acces.html">Nous trouver</a></li><li><a class="btn" href="reservation.html">Réserver</a></li></ul>
+    </nav>
+  </div>
+</header>
+<main>
+
+<section class="hero page-hero hero-carte">
+  <div class="wrap"><p class="eyebrow">Fait maison</p><h1>La carte</h1><p class="lead">Spécialités bourguignonnes, classiques de brasserie et produits de saison.</p></div>
+</section>
+<section class="alt">
+  <div class="wrap">
+    <div class="menu-tabs" role="tablist"><button type="button" role="tab" data-target="m0" aria-selected="true" class="active">Petit-déjeuner</button><button type="button" role="tab" data-target="m1" aria-selected="false">Entrées</button><button type="button" role="tab" data-target="m2" aria-selected="false">Plats</button><button type="button" role="tab" data-target="m3" aria-selected="false">Desserts</button><button type="button" role="tab" data-target="m4" aria-selected="false">Boissons</button></div>
+    <div class="menu-panel active" id="m0" role="tabpanel"><h3>Petit-déjeuner</h3><div class="menu-item"><div><span class="name">Expresso</span><small></small></div><span class="dots"></span><span class="price">2,20 €</span></div><div class="menu-item"><div><span class="name">Café crème / Cappuccino</span><small></small></div><span class="dots"></span><span class="price">3,80 €</span></div><div class="menu-item"><div><span class="name">Chocolat chaud maison</span><small>Chantilly sur demande</small></div><span class="dots"></span><span class="price">4,50 €</span></div><div class="menu-item"><div><span class="name">Croissant ou pain au chocolat</span><small></small></div><span class="dots"></span><span class="price">1,80 €</span></div><div class="menu-item"><div><span class="name">Formule Hugo</span><small>Boisson chaude, jus d’orange pressé, tartines beurre-confiture, viennoiserie</small></div><span class="dots"></span><span class="price">9,50 €</span></div></div><div class="menu-panel" id="m1" role="tabpanel"><h3>Entrées</h3><div class="menu-item"><div><span class="name">Œufs en meurette</span><small>Sauce au vin rouge de Bourgogne, lardons, croûtons</small></div><span class="dots"></span><span class="price">11 €</span></div><div class="menu-item"><div><span class="name">Escargots de Bourgogne</span><small>Les 6, beurre persillé</small></div><span class="dots"></span><span class="price">10 €</span></div><div class="menu-item"><div><span class="name">Jambon persillé maison</span><small>Moutarde de Dijon à l’ancienne</small></div><span class="dots"></span><span class="price">9 €</span></div><div class="menu-item"><div><span class="name">Soupe du moment</span><small></small></div><span class="dots"></span><span class="price">7 €</span></div></div><div class="menu-panel" id="m2" role="tabpanel"><h3>Plats</h3><div class="menu-item"><div><span class="name">Bœuf bourguignon</span><small>Mijoté au vin rouge, pommes vapeur</small></div><span class="dots"></span><span class="price">19 €</span></div><div class="menu-item"><div><span class="name">Burger Hugo</span><small>Bœuf charolais, époisses, oignons confits, frites maison</small></div><span class="dots"></span><span class="price">17 €</span></div><div class="menu-item"><div><span class="name">Salade Libération</span><small>Chèvre chaud, noix, miel, jambon cru</small></div><span class="dots"></span><span class="price">15 €</span></div><div class="menu-item"><div><span class="name">Plat du jour</span><small>Demandez à notre équipe</small></div><span class="dots"></span><span class="price">14 €</span></div></div><div class="menu-panel" id="m3" role="tabpanel"><h3>Desserts</h3><div class="menu-item"><div><span class="name">Pain d’épices perdu</span><small>Glace vanille</small></div><span class="dots"></span><span class="price">8 €</span></div><div class="menu-item"><div><span class="name">Crème brûlée au cassis</span><small></small></div><span class="dots"></span><span class="price">7,50 €</span></div><div class="menu-item"><div><span class="name">Café gourmand</span><small></small></div><span class="dots"></span><span class="price">8,50 €</span></div></div><div class="menu-panel" id="m4" role="tabpanel"><h3>Boissons</h3><div class="menu-item"><div><span class="name">Kir dijonnais</span><small>Aligoté & crème de cassis</small></div><span class="dots"></span><span class="price">5 €</span></div><div class="menu-item"><div><span class="name">Verre de vin de Bourgogne</span><small>Rouge ou blanc, 12 cl</small></div><span class="dots"></span><span class="price">à partir de 6 €</span></div><div class="menu-item"><div><span class="name">Bière pression</span><small>25 cl</small></div><span class="dots"></span><span class="price">4,50 €</span></div><div class="menu-item"><div><span class="name">Cocktail du moment</span><small></small></div><span class="dots"></span><span class="price">10 €</span></div><div class="menu-item"><div><span class="name">Soft / jus de fruits</span><small></small></div><span class="dots"></span><span class="price">3,80 €</span></div></div>
+    <p class="note">Prix nets, service compris. Liste des allergènes disponible sur demande. La carte peut évoluer selon les saisons.</p>
+    <div class="menu-visual reveal">
+      <h2>Notre carte en images</h2>
+      <img src="img/plat.svg" alt="Visuel de la carte du Café Hugo">
+      <a class="btn" href="reservation.html">Réserver une table</a>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div><h4>Café Hugo</h4><p>Café, brasserie et terrasse au cœur de Dijon, face au Palais des Ducs.</p></div>
+      <div><h4>Nous trouver</h4><ul><li>Place de la Libération, 21000 Dijon</li><li><a href="acces.html">Plan d’accès</a></li></ul></div>
+      <div><h4>Contact</h4><ul><li><a href="tel:+33380000000">03 80 00 00 00</a></li><li><a href="mailto:contact@cafehugo-dijon.fr">contact@cafehugo-dijon.fr</a></li><li><a href="reservation.html">Réserver une table</a></li></ul></div>
+      <div><h4>Horaires</h4><ul><li>Lun – Sam : 7h30 – 1h</li><li>Dimanche : 8h30 – 22h</li></ul></div>
+    </div>
+    <p class="copy">© <span class="year">2026</span> Café Hugo · Dijon · L’abus d’alcool est dangereux pour la santé, à consommer avec modération.</p>
+  </div>
+</footer>
+<script src="js/main.js"></script>
+</body>
+</html>
