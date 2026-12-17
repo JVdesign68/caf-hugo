@@ -7,15 +7,17 @@
 <meta name="description" content="Le Café Hugo, café-brasserie avec terrasse sur la place de la Libération à Dijon, face au Palais des Ducs. Petit-déjeuner, déjeuner, apéritif. Réservez votre table.">
 <meta property="og:title" content="Café Hugo – Café & brasserie, place de la Libération à Dijon">
 <meta property="og:description" content="Le Café Hugo, café-brasserie avec terrasse sur la place de la Libération à Dijon, face au Palais des Ducs. Petit-déjeuner, déjeuner, apéritif. Réservez votre table.">
-<meta property="og:image" content="img/hero-terrasse.jpg">
+<meta property="og:image" content="img/og-place-liberation.jpg">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@500;600;700&display=swap">
+<link rel="preload" as="image" href="img/hero-place-liberation.jpg" media="(min-width: 721px)">
+<link rel="preload" as="image" href="img/hero-place-liberation-mobile.jpg" media="(max-width: 720px)">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<header class="site-header">
+<header class="site-header is-home">
   <div class="wrap">
     <a class="logo" href="index.html">Café <span>Hugo</span></a>
     <button class="burger" aria-label="Ouvrir le menu" aria-expanded="false">&#9776;</button>
@@ -26,13 +28,20 @@
 </header>
 <main>
 
-<section class="hero">
-  <div class="wrap">
-    <p class="eyebrow">Place de la Libération · Dijon</p>
-    <h1>Le cœur de Dijon, en terrasse.</h1>
-    <p class="lead">Café du matin, déjeuner de brasserie, apéritif au soleil couchant face au Palais des Ducs : bienvenue au Café Hugo.</p>
+<section class="hero hero-home">
+  <div class="hero-media" aria-hidden="true"></div>
+  <div class="wrap hero-content">
+    <p class="hero-kicker"><span>Place de la Libération</span><i></i><span>Dijon</span></p>
+    <h1>Le cœur de Dijon,<br><em>en terrasse.</em></h1>
+    <p class="lead">Face au Palais des Ducs et des États de Bourgogne, sur l’une des plus belles places de France. Du premier café au dernier verre, bienvenue au Café Hugo.</p>
     <div class="ctas"><a class="btn" href="reservation.html">Réserver une table</a><a class="btn btn-ghost" href="carte.html">Découvrir la carte</a></div>
   </div>
+  <ul class="hero-band wrap" aria-label="En bref">
+    <li><strong>Face au Palais des Ducs</strong><span>Vue sur la place</span></li>
+    <li><strong>7j/7</strong><span>Du matin au soir</span></li>
+    <li><strong>Fait maison</strong><span>Cuisine de brasserie</span></li>
+  </ul>
+  <p class="hero-credit">Photo : Benjamin Smith, <a href="https://commons.wikimedia.org/wiki/File:Dijon_-_Place_de_la_Lib%C3%A9ration_-_Nuit_-_03.jpg" rel="noopener">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr" rel="noopener license">CC BY-SA 4.0</a> (retouchée)</p>
 </section>
 
 <section>

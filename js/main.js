@@ -10,6 +10,16 @@
     });
   }
 
+
+  // En-tête transparent sur la bannière d'accueil
+  var header = document.querySelector('.site-header.is-home');
+  if (header) {
+    var onScroll = function () { header.classList.toggle('scrolled', window.scrollY > 40 || (nav && nav.classList.contains('open'))); };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    if (burger) burger.addEventListener('click', onScroll);
+    onScroll();
+  }
+
   // Apparition au défilement
   var els = document.querySelectorAll('.reveal');
   if ('IntersectionObserver' in window) {
