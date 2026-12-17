@@ -30,7 +30,7 @@ h1,h2,h3{font-family:"Playfair Display",Georgia,serif;line-height:1.15;font-weig
 .btn-ghost{background:transparent;color:var(--creme);border-color:var(--creme)}
 .btn-ghost:hover{background:var(--creme);color:var(--vert);border-color:var(--creme)}
 /* Hero */
-.hero{position:relative;min-height:88vh;display:flex;align-items:center;color:var(--creme);background:#2b1d14 url(../img/hero-place-liberation.jpg) center/cover no-repeat}
+.hero{position:relative;min-height:88vh;display:flex;align-items:center;color:var(--creme);background:#2b1d14 url(../img/hero-place-liberation-v2.jpg) center/cover no-repeat}
 .hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,14,10,.78),rgba(20,14,10,.25))}
 .hero .wrap{position:relative}
 .eyebrow{text-transform:uppercase;letter-spacing:.25em;font-size:.8rem;color:var(--or);margin-bottom:1rem}
@@ -40,7 +40,7 @@ h1,h2,h3{font-family:"Playfair Display",Georgia,serif;line-height:1.15;font-weig
 .page-hero{min-height:44vh}
 .page-hero h1{max-width:none}
 .hero-carte{background-image:url(../img/hero-carte.jpg)}
-.hero-acces{background-image:url(../img/hero-place-liberation.jpg)}
+.hero-acces{background-image:url(../img/hero-place-liberation-v2.jpg)}
 .hero-resa{background-image:url(../img/hero-reservation.jpg)}
 /* Sections */
 section{padding:5.5rem 0}
@@ -144,7 +144,7 @@ form.resa h2{font-size:1.9rem;margin-bottom:1.5rem}
   linear-gradient(90deg,rgba(16,22,19,.82) 0%,rgba(16,22,19,.55) 38%,rgba(16,22,19,.05) 70%),
   linear-gradient(0deg,rgba(14,19,17,.92) 0%,rgba(14,19,17,.35) 30%,rgba(14,19,17,0) 55%)}
 .hero-home::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;box-shadow:inset 0 0 180px rgba(0,0,0,.45)}
-.hero-media{position:absolute;inset:0;z-index:0;background:url(../img/hero-place-liberation.jpg) 58% 55%/cover no-repeat;transform:scale(1.06);animation:heroZoom 18s ease-out forwards}
+.hero-media{position:absolute;inset:0;z-index:0;background:url(../img/hero-place-liberation-v2.jpg) 58% 55%/cover no-repeat;transform:scale(1.06);animation:heroZoom 18s ease-out forwards}
 @keyframes heroZoom{to{transform:scale(1)}}
 .hero-home .hero-content{position:relative;z-index:2;padding-bottom:9.5rem}
 .hero-kicker{display:flex;align-items:center;gap:1rem;text-transform:uppercase;letter-spacing:.32em;font-size:.78rem;color:var(--or);margin-bottom:1.6rem;opacity:0;animation:heroIn .9s .2s ease-out forwards}
@@ -164,7 +164,7 @@ form.resa h2{font-size:1.9rem;margin-bottom:1.5rem}
 .hero-credit{position:absolute;right:1rem;bottom:.6rem;z-index:2;font-size:.66rem;color:rgba(247,241,230,.7);text-shadow:0 1px 6px rgba(0,0,0,.8);letter-spacing:.02em}
 .hero-credit a{color:inherit}
 @media(max-width:720px){
-  .hero-media{background:#13110e url(../img/hero-place-liberation-mobile.jpg) center top/100% auto no-repeat}
+  .hero-media{background:#13110e url(../img/hero-place-liberation-mobile-v2.jpg) center top/100% auto no-repeat}
   .hero-home::before{background:linear-gradient(180deg,rgba(14,20,18,.55) 0%,rgba(14,20,18,0) 22%),linear-gradient(0deg,#13110e 0%,#13110e 40%,rgba(19,17,14,.88) 52%,rgba(19,17,14,.35) 64%,rgba(19,17,14,0) 74%)}
   .hero-home .hero-content{padding-bottom:2.6rem}
   .hero-kicker{letter-spacing:.24em;font-size:.68rem;margin-bottom:1rem;text-shadow:0 1px 12px rgba(0,0,0,.9);color:#ecd09a;font-weight:600}
