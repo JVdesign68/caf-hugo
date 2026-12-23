@@ -6,30 +6,36 @@
 <title>Café Hugo, brasserie en terrasse à Dijon</title>
 <meta name="description" content="Café et brasserie au 2 place de la Libération à Dijon, face au Palais des Ducs. La carte, les horaires et la réservation.">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#542b2c">
+<meta name="theme-color" content="#ffffff">
 <meta property="og:title" content="Café Hugo, brasserie en terrasse à Dijon">
 <meta property="og:description" content="Café et brasserie au 2 place de la Libération à Dijon, face au Palais des Ducs. La carte, les horaires et la réservation.">
 <meta property="og:image" content="https://caf-hugo.jvdesign68.workers.dev/img/partage.jpg">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/oswald.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/style.css?v=5">
-<script src="js/config.js?v=5" defer></script>
-<script src="js/main.js?v=5" defer></script>
+<link rel="stylesheet" href="css/style.css?v=6">
+<script src="js/config.js?v=6" defer></script>
+<script src="js/main.js?v=6" defer></script>
 </head>
 <body>
 <a class="evite" href="#contenu">Aller au contenu</a>
-<p class="avis">Maquette proposée par JVDesign68, ce n’est pas le site officiel. Carte et horaires à confirmer par le café.</p>
+<p class="avis">Maquette JVDesign68, site non officiel</p>
 <header class="tete"><div class="large">
 <button class="menu" aria-expanded="false" aria-controls="tiroir">Menu</button>
 <nav class="liens debut" aria-label="Le café"><a href="carte.html">La carte</a><a href="groupes.html">Groupes</a></nav>
-<a class="enseigne" href="index.html"><img src="img/enseigne.svg" width="160" height="190" alt="Café Hugo, accueil"></a>
-<nav class="liens fin" aria-label="Venir"><a href="acces.html">Nous trouver</a><a href="reservation.html" class="bouton">Réserver</a></nav>
+<a class="logo" href="index.html"><img src="img/nom-noir.svg" width="198" height="44" alt="Café Hugo, accueil"></a>
+<nav class="liens fin" aria-label="Venir"><a href="acces.html">Nous trouver</a><a href="reservation.html" class="resa">Réserver</a></nav>
 </div>
 <nav class="tiroir" id="tiroir" aria-label="Menu mobile"><a href="index.html">Accueil</a><a href="carte.html">La carte</a><a href="groupes.html">Groupes</a><a href="acces.html">Nous trouver</a><a href="reservation.html">Réserver</a></nav>
 </header>
 <main id="contenu">
-<div class="affiche"><img src="img/place.jpg" width="2200" height="1100" fetchpriority="high" alt="La place de la Libération et ses arcades éclairées, la nuit">
-<div class="large"><h1>Une terrasse face au Palais des Ducs</h1><p>Café le matin, brasserie à midi, vins de Bourgogne le soir, au cœur de Dijon.</p><a class="bouton clair" href="reservation.html">Réserver une table</a></div></div>
+<div class="diapo" role="region" aria-label="Photos du café">
+<picture class="vu"><source media="(max-width:860px)" srcset="img/arcades.jpg"><img src="img/place.jpg" width="2200" height="1100" fetchpriority="high" alt="La place de la Libération et ses arcades éclairées, la nuit"></picture>
+<picture><img src="img/terrasse.jpg" width="1000" height="800" alt="Champagne en terrasse"></picture>
+<picture><img src="img/carpaccio.jpg" width="1920" height="1080" alt="Carpaccio de bœuf, parmesan et grenailles"></picture>
+<picture><img src="img/salade.jpg" width="1920" height="1080" alt="Salade croquante et sauce moutarde"></picture>
+<button class="pause" type="button">Arrêter le défilement</button>
+</div>
+<section class="large bienvenue"><h1>Une terrasse face au Palais des Ducs</h1><div><p>Café le matin, brasserie à midi, vins de Bourgogne le soir, au cœur de Dijon.</p><a class="bouton" href="reservation.html">Réserver une table</a></div></section>
 <nav class="raccourcis" aria-label="Accès rapide"><div class="large">
 <a href="carte.html"><strong>La carte</strong><span>Plats de 14 à 19 €</span></a>
 <a href="#galerie"><strong>Les photos</strong><span>La table et la terrasse</span></a>
@@ -64,7 +70,7 @@
 <dialog aria-label="Galerie photo"><figure><img src="img/place.jpg" alt=""></figure><div><p></p><button type="button" data-av>Précédente</button><button type="button" data-ap>Suivante</button><button type="button" data-fin>Fermer</button></div></dialog>
 </main>
 <footer class="pied"><div class="large">
-<div><img src="img/nom.svg" width="230" height="44" alt="Café Hugo"><p>2 place de la Libération, 21000 Dijon</p><p><a href="tel:+33380531969">03 80 53 19 69</a></p></div>
+<div><img src="img/nom.svg" width="198" height="44" alt="Café Hugo"><p>2 place de la Libération, 21000 Dijon</p><p><a href="tel:+33380531969">03 80 53 19 69</a></p></div>
 <ul><li><a href="carte.html">La carte</a></li><li><a href="groupes.html">Groupes</a></li><li><a href="acces.html">Nous trouver</a></li><li><a href="reservation.html">Réserver</a></li></ul>
 <div><p>Lundi au vendredi, de 7h30 à 1h</p><p>Samedi, de 8h à 1h</p><p>Dimanche, de 8h30 à 22h</p></div>
 <div class="bas"><p>L’abus d’alcool est dangereux pour la santé, à consommer avec modération.</p><p>Photo de la place : Benjamin Smith, <a href="https://commons.wikimedia.org/wiki/File:Dijon_-_Place_de_la_Lib%C3%A9ration_-_Nuit_-_03.jpg">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr">CC BY-SA 4.0</a>, recadrée et retouchée. Maquette réalisée par JVDesign68.</p></div>

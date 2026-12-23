@@ -40,6 +40,22 @@
     choisir(min >= 300 && min < 690 ? 0 : min >= 690 && min < 1020 ? 1 : 2);
   }
 
+  // Accueil : les photos s'enchaînent toutes les 5 secondes
+  const dia = $(".diapo");
+  if (dia) {
+    const vues = $$("picture", dia), pause = $(".pause", dia);
+    let k = 0, marche = !matchMedia("(prefers-reduced-motion: reduce)").matches, minuteur;
+    const aller = (n) => { k = (n + vues.length) % vues.length; vues.forEach((v, i) => { v.classList.toggle("vu", i === k); v.setAttribute("aria-hidden", i !== k); }); relancer(); };
+    const relancer = () => { clearTimeout(minuteur); if (marche && !document.hidden) minuteur = setTimeout(() => aller(k + 1), 5000); };
+    const texte = () => (pause.textContent = marche ? "Arrêter le défilement" : "Lancer le défilement");
+    pause.addEventListener("click", () => { marche = !marche; texte(); relancer(); });
+    document.addEventListener("visibilitychange", relancer);
+    let d0 = null;
+    dia.addEventListener("touchstart", (e) => (d0 = e.touches[0].clientX), { passive: true });
+    dia.addEventListener("touchend", (e) => { const d = e.changedTouches[0].clientX - d0; if (Math.abs(d) > 40) aller(k + (d < 0 ? 1 : -1)); });
+    texte(); aller(0);
+  }
+
   // Galerie en plein écran
   const dlg = $("dialog");
   if (dlg) {
