@@ -43,10 +43,11 @@
   // Galerie en plein écran
   const dlg = $("dialog");
   if (dlg) {
-    const photos = $$(".mosaique button"), grand = $("img", dlg), txt = $("p", dlg);
+    const photos = $$(".defile button"), grand = $("img", dlg), txt = $("p", dlg);
     let n = 0;
     const voir = (i) => { n = (i + photos.length) % photos.length; const im = $("img", photos[n]); grand.src = im.src; grand.alt = im.alt; txt.textContent = im.alt; };
     photos.forEach((b, i) => b.addEventListener("click", () => { voir(i); dlg.showModal(); }));
+    $("[data-voir]").addEventListener("click", () => { voir(0); dlg.showModal(); });
     $("[data-av]", dlg).onclick = () => voir(n - 1);
     $("[data-ap]", dlg).onclick = () => voir(n + 1);
     $("[data-fin]", dlg).onclick = () => dlg.close();
