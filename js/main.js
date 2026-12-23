@@ -57,6 +57,14 @@
     dlg.addEventListener("touchend", (e) => { const d = e.changedTouches[0].clientX - x0; if (Math.abs(d) > 50) voir(n + (d < 0 ? 1 : -1)); });
   }
 
+  // Carte Google, chargée seulement si le visiteur la demande
+  const cg = $(".carte-google");
+  if (cg) $("button", cg).addEventListener("click", () => {
+    const i = document.createElement("iframe");
+    i.src = cg.dataset.src; i.title = "Carte Google du Café Hugo"; i.allowFullscreen = true; i.referrerPolicy = "no-referrer-when-downgrade";
+    cg.replaceChildren(i); i.focus();
+  });
+
   // Réservation
   const f = $("#reservation");
   if (f) {

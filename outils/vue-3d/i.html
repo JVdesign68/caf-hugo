@@ -1,0 +1,43 @@
+<!doctype html><meta charset="utf-8"><style>@font-face{font-family:Mo;src:url(montserrat.woff2);font-weight:100 900}@font-face{font-family:Os;src:url(oswald.woff2);font-weight:200 700}body{margin:0}</style><canvas id=c></canvas>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js"}}</script>
+<script type="module">
+import * as T from 'three';
+const D=await (await fetch('d.json')).json();
+await document.fonts.load('500 20px Mo');await document.fonts.load('600 20px Os');
+const sign=new Image();sign.src='enseigne.svg';sign.width=640;sign.height=760;await sign.decode();
+const sc=new T.Scene(),bg=new T.Color('#f3ebdd');sc.background=bg;
+sc.add(new T.HemisphereLight('#ffffff','#d9c8ae',1.75));
+const sun=new T.DirectionalLight('#fff1dc',2.0);sun.position.set(-260,330,150);sun.castShadow=true;sun.shadow.mapSize.set(8192,8192);Object.assign(sun.shadow.camera,{left:-420,right:420,top:420,bottom:-420,near:10,far:1100});sun.shadow.radius=3;sun.shadow.normalBias=.3;sc.add(sun);
+const M=c=>new T.MeshLambertMaterial({color:c,side:T.DoubleSide});
+const m={mur:M('#f7f0e3'),toit:M('#c9b596'),pal:M('#f4e6cc'),ptoit:M('#7d8870'),cafe:M('#6d3336'),ctoit:M('#542b2c'),sol:M('#efe4d1'),place:M('#fbf7f0'),vert:M('#a9b295'),arbre:M('#86916f'),eau:M('#a9bcc0'),rue:M('#f8f2e7')};
+const lm=new T.LineBasicMaterial({color:'#7a5f45',transparent:true,opacity:.28});
+const shp=(p,H=[])=>{const s=new T.Shape(p.slice(0,-1).map(q=>new T.Vector2(...q)));for(const h of H)s.holes.push(new T.Path(h.slice(0,-1).map(q=>new T.Vector2(...q))));return s};
+const up=(g,mat,y=0,cast=true)=>{const o=new T.Mesh(g,mat);o.rotation.x=-Math.PI/2;o.position.y=y;o.castShadow=cast;o.receiveShadow=true;sc.add(o);return o};
+const area=p=>{let a=0,l=0;for(let i=0;i<p.length-1;i++){a+=p[i][0]*p[i+1][1]-p[i+1][0]*p[i][1];l+=Math.hypot(p[i+1][0]-p[i][0],p[i+1][1]-p[i][1])}return[Math.abs(a/2),l]};
+up(new T.PlaneGeometry(4000,4000),m.sol,-.05,false);
+for(const p of D.P)up(new T.ShapeGeometry(shp(p)),m.place,.12,false);
+for(const p of D.G)up(new T.ShapeGeometry(shp(p)),m.vert,.1,false);
+for(const p of D.F)up(new T.ShapeGeometry(shp(p)),m.eau,.2,false);
+const W={primary:9,secondary:9,tertiary:8,residential:6,unclassified:6,pedestrian:5,living_street:5,service:3};
+for(const[p,k]of D.roads)for(let i=0;i<p.length-1;i++){const[a,b]=[p[i],p[i+1]],l=Math.hypot(b[0]-a[0],b[1]-a[1]);const g=new T.PlaneGeometry(l+W[k]*.6,W[k]);const o=up(g,m.rue,.05,false);o.rotation.z=Math.atan2(b[1]-a[1],b[0]-a[0]);o.position.x=(a[0]+b[0])/2;o.position.z=-(a[1]+b[1])/2}
+for(const b of D.B){const pal=b.pal||(b.n||'').includes('Beaux-Arts')||(b.n||'').includes('Philippe');
+ const [A,L]=area(b.p);if(A<6)continue;
+ const s=shp(b.p,b.holes);const cat=b.cafe?['cafe','ctoit']:pal||b.h>30?['pal','ptoit']:['mur','toit'];
+ const r=b.h>30?.4:Math.min(b.holes.length?1.5:2.4,A/L*.36),hm=Math.max(3,b.h-r*1.1);
+ up(new T.ExtrudeGeometry(s,{depth:hm,bevelEnabled:false}),m[cat[0]]);
+ up(new T.ExtrudeGeometry(s,{depth:.05,bevelEnabled:true,bevelSegments:1,bevelSize:r,bevelOffset:-r,bevelThickness:r*1.1}),m[cat[1]],hm-.02);
+ const e=new T.LineSegments(new T.EdgesGeometry(new T.ExtrudeGeometry(s,{depth:hm,bevelEnabled:false}),30),lm);e.rotation.x=-Math.PI/2;sc.add(e)}
+const sg=new T.IcosahedronGeometry(1,2);for(const t of D.trees){if(Math.hypot(t[0]-2,t[1]-5)<30)continue;const o=new T.Mesh(sg,m.arbre);const k=2.6+((Math.abs(t[0]*7.3)%1)*1.2);o.scale.set(k,k*1.15,k);o.position.set(t[0],5+k*.3,-t[1]);o.castShadow=true;sc.add(o)}
+const q=new URLSearchParams(location.search),w=+q.get('w'),h=+q.get('h');
+const R=new T.WebGLRenderer({canvas:document.createElement('canvas'),antialias:true,preserveDrawingBuffer:true});R.setSize(w,h,false);R.shadowMap.enabled=true;R.shadowMap.type=T.PCFShadowMap;R.toneMapping=T.NoToneMapping;
+sc.fog=new T.Fog(bg,+q.get('f0'),+q.get('f1'));
+const cam=new T.PerspectiveCamera(+q.get('fov'),w/h,5,2000);cam.position.set(+q.get('x'),+q.get('y'),+q.get('z'));cam.lookAt(+q.get('tx'),0,+q.get('tz'));R.render(sc,cam);
+const c=document.getElementById('c');c.width=w;c.height=h;const x=c.getContext('2d');x.drawImage(R.domElement,0,0);
+const pr=(X,Y,Z)=>{const v=new T.Vector3(X,Y,-Z).project(cam);return[(v.x+1)/2*w,(1-v.y)/2*h]};
+const k=+q.get('k');
+const [px,py]=pr(D.cafe[0]-10,14,D.cafe[1]+2);const sw=150*k,sh=sw*190/160,ty=py-sh-70*k;
+x.strokeStyle='#542b2c';x.lineWidth=3*k;x.beginPath();x.moveTo(px,py);x.lineTo(px,ty+sh-4);x.stroke();x.fillStyle='#542b2c';x.beginPath();x.arc(px,py,7*k,0,7);x.fill();x.shadowColor='rgba(41,37,31,.35)';x.shadowBlur=24*k;x.shadowOffsetY=8*k;x.drawImage(sign,px-sw/2,ty,sw,sh);x.shadowColor='transparent';
+const lab=(t,X,Y,Z)=>{const[a,b]=pr(X,Y,Z);x.font=`600 ${24*k}px Mo`;x.textAlign='center';x.lineJoin='round';x.lineWidth=7*k;x.strokeStyle='#fbf7f0';x.strokeText(t,a,b);x.fillStyle='#29251f';x.fillText(t,a,b)};
+lab('Palais des Ducs',15,24,75);lab('Place de la Libération',2,0,14);if(q.get('tl'))lab('Rue de la Liberté',-125,14,62);
+document.title='ok';
+</script>

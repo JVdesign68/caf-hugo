@@ -17,3 +17,5 @@ Après une modification de `css/` ou `js/`, augmenter `?v=` dans les pages HTML.
 
 Photo de la place : Benjamin Smith, Wikimedia Commons, CC BY-SA 4.0. Garder le crédit.
 Polices : Oswald et Montserrat, licence SIL OFL.
+
+Vue 3D et plan (`img/quartier-3d*.webp`, `img/plan.webp`) : calculés avec `outils/vue-3d` d’après OpenStreetMap (licence ODbL, garder le crédit).

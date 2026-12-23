@@ -64,7 +64,6 @@ section{padding-block:clamp(88px,12vw,184px)}
 .appel{background:var(--bordeaux);color:var(--blanc)}.appel .bouton{margin-top:16px}
 .bande{display:flex;justify-content:space-between;align-items:center;gap:32px;flex-wrap:wrap}.bande h2{max-width:16em}
 .infos dt{font:500 21px/1.4 var(--titre);margin-bottom:4px}.infos dd{margin:0 0 24px;color:var(--gris)}
-.carte-osm{width:100%;height:480px;border:0;display:block}
 
 form{display:grid;grid-template-columns:1fr 1fr;gap:20px 24px}
 form .plein{grid-column:1/-1}
@@ -150,3 +149,12 @@ sup{line-height:0;font-size:.65em}
  .ouverture img,.moitie img{height:46vh;order:0}.moitie .large{padding-left:var(--marge)}
 }
 @media(max-width:520px){.avis{font-size:12px;line-height:17px;padding-inline:12px}}
+
+/* Nous trouver : vue 3D et carte */
+.quartier{padding-block:0}.quartier .bande{margin-bottom:clamp(32px,4vw,56px)}.quartier .bande p{max-width:24em;margin:0}
+.quartier figure{margin:0}.quartier img{width:100%;height:auto}
+.quartier figcaption{padding-top:14px;font-size:13px;color:var(--gris)}
+.google .bande{margin-bottom:clamp(32px,4vw,56px)}.liens-carte{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px}
+.carte-google{position:relative;height:min(70vh,560px);background:var(--trait);overflow:hidden}
+.carte-google img,.carte-google iframe{width:100%;height:100%;object-fit:cover;border:0;display:block}
+.carte-google button{position:absolute;left:50%;bottom:32px;transform:translateX(-50%);white-space:nowrap}
