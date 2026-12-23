@@ -6,15 +6,15 @@
 <title>Café Hugo, brasserie en terrasse à Dijon</title>
 <meta name="description" content="Café et brasserie au 2 place de la Libération à Dijon, face au Palais des Ducs. La carte, les horaires et la réservation.">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#6b1426">
+<meta name="theme-color" content="#542b2c">
 <meta property="og:title" content="Café Hugo, brasserie en terrasse à Dijon">
 <meta property="og:description" content="Café et brasserie au 2 place de la Libération à Dijon, face au Palais des Ducs. La carte, les horaires et la réservation.">
 <meta property="og:image" content="https://caf-hugo.jvdesign68.workers.dev/img/partage.jpg">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="fonts/marcellus.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/style.css?v=1">
-<script src="js/config.js?v=1" defer></script>
-<script src="js/main.js?v=1" defer></script>
+<link rel="preload" href="fonts/eb-garamond.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css?v=2">
+<script src="js/config.js?v=2" defer></script>
+<script src="js/main.js?v=2" defer></script>
 </head>
 <body>
 <a class="evite" href="#contenu">Aller au contenu</a>
@@ -28,41 +28,39 @@
 <nav class="tiroir" id="tiroir" aria-label="Menu mobile"><a href="index.html">Accueil</a><a href="carte.html">La carte</a><a href="groupes.html">Groupes</a><a href="acces.html">Nous trouver</a><a href="reservation.html">Réserver</a></nav>
 </header>
 <main id="contenu">
-<div class="mosaique">
-<button class="m1" type="button"><img src="img/terrasse.jpg" width="1000" height="800" alt="Champagne en terrasse"></button>
-<button class="m2" type="button"><img src="img/place.jpg" width="1800" height="900" alt="La place de la Libération, la nuit" fetchpriority=high></button>
-<button class="m3" type="button"><img src="img/oeufs.jpg" width="1000" height="800" alt="Œufs mayonnaise à la moutarde et salade"></button>
-<button class="m4" type="button"><img src="img/tartare.jpg" width="800" height="600" alt="Tartare de bœuf et jaune d’œuf"></button>
-<button class="m5" type="button"><img src="img/carpaccio.jpg" width="1200" height="900" alt="Carpaccio de bœuf, parmesan et grenailles"></button>
-<button class="m6" type="button"><img src="img/galette.jpg" width="800" height="600" alt="Galette de sarrasin à l’œuf"></button>
-<button class="m7" type="button"><img src="img/salade.jpg" width="1400" height="788" alt="Salade croquante et sauce moutarde"></button>
-</div>
-<div class="large acces-rapide"><div>
-<div class="presente"><h1>Une terrasse face au Palais des Ducs</h1><p>Café le matin, brasserie à midi, vins de Bourgogne le soir, au cœur de Dijon.</p></div>
-<nav class="raccourcis" aria-label="Accès rapide">
+<div class="affiche"><img src="img/place.jpg" width="2200" height="1100" fetchpriority="high" alt="La place de la Libération et ses arcades éclairées, la nuit">
+<div class="large"><h1>Une terrasse face au Palais des Ducs</h1><p>Café le matin, brasserie à midi, vins de Bourgogne le soir, au cœur de Dijon.</p><a class="bouton clair" href="reservation.html">Réserver une table</a></div></div>
+<nav class="raccourcis" aria-label="Accès rapide"><div class="large">
 <a href="carte.html"><strong>La carte</strong><span>Plats de 14 à 19 €</span></a>
-<a href="reservation.html"><strong>Réserver</strong><span>En salle ou en terrasse</span></a>
+<a href="#galerie"><strong>Les photos</strong><span>La table et la terrasse</span></a>
 <a href="acces.html"><strong>Nous trouver</strong><span>2 place de la Libération</span></a>
 <a href="#horaires"><strong>Horaires</strong><span data-etat>Tous les jours de la semaine</span></a>
-</nav></div></div>
-<section class="large journee">
+</div></nav>
+<section class="large histoire"><div><h2>Dans l’hémicycle dessiné par Hardouin-Mansart</h2><p>À la fin du XVII<sup>e</sup> siècle, l’architecte de Versailles trace ici une place en demi-cercle pour mettre en scène le palais. Notre terrasse donne sur les fontaines et la façade.</p><a href="acces.html">Venir au café</a></div><img src="img/arcades.jpg" width="957" height="1113" loading="lazy" alt="Terrasses sous les arcades de la place, la nuit"></section>
+<section class="fond"><div class="large journee">
 <div class="photo"><img src="img/galette.jpg" alt="" loading="lazy"><img src="img/carpaccio.jpg" alt="" loading="lazy" class=vu><img src="img/arcades.jpg" alt="" loading="lazy"></div>
 <div><h2>Du premier café au dernier verre</h2>
 <div class="onglets" role="tablist" aria-label="Moments de la journée"><button role="tab" id="o-matin" aria-controls="v-matin" aria-selected="false">Matin</button><button role="tab" id="o-midi" aria-controls="v-midi" aria-selected="true">Midi</button><button role="tab" id="o-soir" aria-controls="v-soir" aria-selected="false">Soir</button></div>
 <div class="volet" role="tabpanel" id="v-matin" aria-labelledby="o-matin" hidden><p>Le café se prend face au palais, avant que la place se remplisse.</p><ul class="prix"><li><span>Formule Hugo, boisson chaude, jus pressé, tartines et viennoiserie</span><b>9,50 €</b></li><li><span>Café crème ou cappuccino</span><b>3,80 €</b></li><li><span>Croissant ou pain au chocolat</span><b>1,80 €</b></li></ul></div><div class="volet" role="tabpanel" id="v-midi" aria-labelledby="o-midi"><p>La cuisine ouvre à 11h45, en salle comme en terrasse.</p><ul class="prix"><li><span>Plat du jour</span><b>14 €</b></li><li><span>Burger Hugo, bœuf charolais et époisses</span><b>17 €</b></li><li><span>Salade Libération, chèvre chaud et jambon cru</span><b>15 €</b></li></ul></div><div class="volet" role="tabpanel" id="v-soir" aria-labelledby="o-soir" hidden><p>Les arcades s’allument et la cuisine sert jusqu’à 22h30.</p><ul class="prix"><li><span>Kir dijonnais</span><b>5 €</b></li><li><span>Verre de vin de Bourgogne, 12 cl</span><b>dès 6 €</b></li><li><span>Œufs en meurette</span><b>11 €</b></li></ul></div>
 <a href="carte.html">Voir toute la carte</a></div>
-</section>
-<section class="place"><img src="img/place.jpg" width="1800" height="900" loading="lazy" alt="Les arcades éclairées de la place de la Libération">
-<div><h2>Dans l’hémicycle dessiné par Hardouin-Mansart</h2><div class="nu"><p>À la fin du XVII<sup>e</sup> siècle, l’architecte de Versailles trace ici une place en demi-cercle pour mettre en scène le palais. Notre terrasse donne sur les fontaines et la façade.</p><p class="credit">Photo de la place : Benjamin Smith, <a href="https://commons.wikimedia.org/wiki/File:Dijon_-_Place_de_la_Lib%C3%A9ration_-_Nuit_-_03.jpg">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr">CC BY-SA 4.0</a>, recadrée et retouchée</p></div></div></section>
-<section class="large deux" id="horaires">
-<div><h2>Ouvert tous les jours</h2><table class="horaires"><tbody>
+</div></section>
+<section class="galerie" id="galerie"><div class="large bande"><h2>La table et la terrasse en photos</h2><button class="bouton" type="button" data-voir>Voir les photos en grand</button></div>
+<ul class="defile" tabindex="0" aria-label="Photos du café, à faire défiler">
+<li><button type="button"><img src="img/terrasse.jpg" width="1000" height="800" loading="lazy" alt="Champagne en terrasse"></button></li>
+<li><button type="button"><img src="img/tartare.jpg" width="800" height="600" loading="lazy" alt="Tartare de bœuf et jaune d’œuf"></button></li>
+<li><button type="button"><img src="img/arcades.jpg" width="957" height="1113" loading="lazy" alt="Les terrasses sous les arcades, le soir"></button></li>
+<li><button type="button"><img src="img/carpaccio.jpg" width="1920" height="1080" loading="lazy" alt="Carpaccio de bœuf, parmesan et grenailles"></button></li>
+<li><button type="button"><img src="img/oeufs.jpg" width="1000" height="800" loading="lazy" alt="Œufs mayonnaise à la moutarde et salade"></button></li>
+<li><button type="button"><img src="img/galette.jpg" width="800" height="600" loading="lazy" alt="Galette de sarrasin à l’œuf"></button></li>
+<li><button type="button"><img src="img/salade.jpg" width="1920" height="1080" loading="lazy" alt="Salade croquante et sauce moutarde"></button></li>
+</ul></section>
+<section class="groupe"><div class="large"><h2>Vous venez à plus de dix ?</h2><div><p>Nous préparons un menu et un devis pour les groupes, et le café se privatise pour vos événements.</p><a class="bouton clair" href="groupes.html">Organiser un repas de groupe</a></div></div></section>
+<section class="large heures" id="horaires"><h2>Ouvert tous les jours</h2><div><table class="horaires"><tbody>
 <tr data-jours="12345"><th scope="row">Lundi au vendredi</th><td>7h30 à 1h</td></tr>
 <tr data-jours="6"><th scope="row">Samedi</th><td>8h à 1h</td></tr>
 <tr data-jours="0"><th scope="row">Dimanche</th><td>8h30 à 22h</td></tr>
 <tr><th scope="row">Service en cuisine</th><td>11h45 à 22h30</td></tr>
-</tbody></table><p class="note">Pour une table le jour même, appelez le <a href="tel:+33380531969">03 80 53 19 69</a>.</p></div>
-<div><h2>Vous venez à plus de dix ?</h2><p>Nous préparons un menu et un devis pour les groupes, et le café se privatise pour vos événements.</p><a class="bouton" href="groupes.html">Organiser un repas de groupe</a></div>
-</section>
+</tbody></table><p class="note">Pour une table le jour même, appelez le <a href="tel:+33380531969">03 80 53 19 69</a>.</p></div></section>
 <dialog aria-label="Galerie photo"><figure><img src="img/place.jpg" alt=""></figure><div><p></p><button type="button" data-av>Précédente</button><button type="button" data-ap>Suivante</button><button type="button" data-fin>Fermer</button></div></dialog>
 </main>
 <footer class="pied"><div class="large">
