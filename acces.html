@@ -1,79 +1,48 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nous trouver – Café Hugo, place de la Libération, Dijon</title>
-<meta name="description" content="Plan d’accès du Café Hugo, place de la Libération à Dijon : tram, bus, parkings et horaires.">
-<meta property="og:title" content="Nous trouver – Café Hugo, place de la Libération, Dijon">
-<meta property="og:description" content="Plan d’accès du Café Hugo, place de la Libération à Dijon : tram, bus, parkings et horaires.">
-<meta property="og:image" content="img/og-place-liberation-v2.jpg">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Venir au Café Hugo, place de la Libération à Dijon</title>
+<meta name="description" content="Adresse, tram, bus, parkings et horaires du Café Hugo, 2 place de la Libération à Dijon.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#6b1426">
+<meta property="og:title" content="Venir au Café Hugo, place de la Libération à Dijon">
+<meta property="og:description" content="Adresse, tram, bus, parkings et horaires du Café Hugo, 2 place de la Libération à Dijon.">
+<meta property="og:image" content="https://caf-hugo.jvdesign68.workers.dev/img/partage.jpg">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@500;600;700&display=swap">
-<link rel="stylesheet" href="css/style.css">
+<link rel="preload" href="fonts/marcellus.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css?v=1">
+<script src="js/config.js?v=1" defer></script>
+<script src="js/main.js?v=1" defer></script>
 </head>
 <body>
-<header class="site-header">
-  <div class="wrap">
-    <a class="logo" href="index.html">Café <span>Hugo</span></a>
-    <button class="burger" aria-label="Ouvrir le menu" aria-expanded="false">&#9776;</button>
-    <nav class="nav" aria-label="Navigation principale">
-      <ul><li><a href="index.html">Accueil</a></li><li><a href="carte.html">La carte</a></li><li><a href="acces.html" aria-current="page">Nous trouver</a></li><li><a class="btn" href="reservation.html">Réserver</a></li></ul>
-    </nav>
-  </div>
+<a class="evite" href="#contenu">Aller au contenu</a>
+<p class="avis">Maquette proposée par JVDesign68, ce n’est pas le site officiel. Carte et horaires à confirmer par le café.</p>
+<header class="tete"><div class="large">
+<button class="menu" aria-expanded="false" aria-controls="tiroir">Menu</button>
+<nav class="liens debut" aria-label="Le café"><a href="carte.html">La carte</a><a href="groupes.html">Groupes</a></nav>
+<a class="enseigne" href="index.html"><img src="img/enseigne.svg" width="160" height="190" alt="Café Hugo, accueil"></a>
+<nav class="liens fin" aria-label="Venir"><a href="acces.html" aria-current=page>Nous trouver</a><a href="reservation.html" class="bouton">Réserver</a></nav>
+</div>
+<nav class="tiroir" id="tiroir" aria-label="Menu mobile"><a href="index.html">Accueil</a><a href="carte.html">La carte</a><a href="groupes.html">Groupes</a><a href="acces.html" aria-current=page>Nous trouver</a><a href="reservation.html">Réserver</a></nav>
 </header>
-<main>
-
-<section class="hero page-hero hero-acces">
-  <div class="wrap"><p class="eyebrow">Plein centre-ville</p><h1>Nous trouver</h1><p class="lead">Face au Palais des Ducs, sur la place de la Libération.</p></div>
-  <p class="hero-credit">Photo : Benjamin Smith, <a href="https://commons.wikimedia.org/wiki/File:Dijon_-_Place_de_la_Lib%C3%A9ration_-_Nuit_-_03.jpg" rel="noopener">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr" rel="noopener license">CC BY-SA 4.0</a> (retouchée)</p>
-</section>
-<section>
-  <div class="wrap split">
-    <div class="map-box reveal">
-      <iframe title="Carte : Café Hugo, place de la Libération à Dijon" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
-        src="https://www.openstreetmap.org/export/embed.html?bbox=5.0375%2C47.3198%2C5.0450%2C47.3232&amp;layer=mapnik&amp;marker=47.32150%2C5.04120"></iframe>
-    </div>
-    <div class="reveal">
-      <h2>Venir au Café Hugo</h2>
-      <ul class="info-list">
-        <li><span class="ico">&#9873;</span><div><strong>Adresse</strong><span>Place de la Libération, 21000 Dijon</span></div></li>
-        <li><span class="ico">&#9742;</span><div><strong>Téléphone</strong><a href="tel:+33380000000">03 80 00 00 00</a></div></li>
-        <li><span class="ico">&#9993;</span><div><strong>E-mail</strong><a href="mailto:contact@cafehugo-dijon.fr">contact@cafehugo-dijon.fr</a></div></li>
-        <li><span class="ico">&#128646;</span><div><strong>Tram & bus</strong><span>Arrêts Godrans et Darcy (tram T1/T2), puis 5 à 10 min à pied. Lianes de bus à proximité de la place.</span></div></li>
-        <li><span class="ico">P</span><div><strong>Stationnement</strong><span>Parkings Dauphine, Grangier et Sainte-Anne à quelques minutes. La place est piétonne.</span></div></li>
-      </ul>
-      <a class="btn" target="_blank" rel="noopener" href="https://www.openstreetmap.org/directions?to=47.32150%2C5.04120">Itinéraire</a>
-    </div>
-  </div>
-</section>
-<section class="alt">
-  <div class="wrap split">
-    <div class="reveal"><h2>Horaires</h2>
-      <ul class="hours">
-        <li><span>Lundi – Vendredi</span><strong>7h30 – 1h</strong></li>
-        <li><span>Samedi</span><strong>8h – 1h</strong></li>
-        <li><span>Dimanche</span><strong>8h30 – 22h</strong></li>
-        <li><span>Service en cuisine</span><strong>11h45 – 22h30</strong></li>
-      </ul>
-    </div>
-    <div class="reveal"><h2>Accessibilité</h2><p>Accès de plain-pied depuis la place. N’hésitez pas à nous prévenir lors de votre réservation pour que nous préparions la table la plus adaptée.</p><a class="btn" href="reservation.html">Réserver</a></div>
-  </div>
-</section>
+<main id="contenu">
+<section class="ouverture"><div><h1>2 place de la Libération</h1><p>La place est piétonne, en plein centre de Dijon, face au Palais des Ducs.</p></div><img src="img/arcades.jpg" width="957" height="1113" alt="Terrasses sous les arcades de la place, la nuit"></section>
+<section class="large deux"><div><h2>Pour venir</h2><dl class="infos"><dt>En tram</dt><dd>Lignes T1 et T2, arrêts Godrans ou Darcy, puis 5 à 10 minutes à pied.</dd><dt>En bus</dt><dd>Des lignes Lianes passent à proximité de la place.</dd><dt>En voiture</dt><dd>Parkings Dauphine, Grangier et Sainte-Anne, à quelques minutes à pied.</dd><dt>En fauteuil</dt><dd>L’accès est de plain-pied. Prévenez-nous en réservant, nous préparons la bonne table.</dd></dl></div>
+<div id="horaires"><h2>Horaires</h2><table class="horaires"><tbody>
+<tr data-jours="12345"><th scope="row">Lundi au vendredi</th><td>7h30 à 1h</td></tr>
+<tr data-jours="6"><th scope="row">Samedi</th><td>8h à 1h</td></tr>
+<tr data-jours="0"><th scope="row">Dimanche</th><td>8h30 à 22h</td></tr>
+<tr><th scope="row">Service en cuisine</th><td>11h45 à 22h30</td></tr>
+</tbody></table><p class="note" data-etat></p><p><a href="tel:+33380531969">03 80 53 19 69</a></p></div></section>
+<iframe class="carte-osm" title="Plan du quartier autour du Café Hugo" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=5.0345%2C47.3185%2C5.0470%2C47.3245&amp;layer=mapnik&amp;marker=47.32141%2C5.04077"></iframe>
 </main>
-<footer class="site-footer">
-  <div class="wrap">
-    <div class="footer-grid">
-      <div><h4>Café Hugo</h4><p>Café, brasserie et terrasse au cœur de Dijon, face au Palais des Ducs.</p></div>
-      <div><h4>Nous trouver</h4><ul><li>Place de la Libération, 21000 Dijon</li><li><a href="acces.html">Plan d’accès</a></li></ul></div>
-      <div><h4>Contact</h4><ul><li><a href="tel:+33380000000">03 80 00 00 00</a></li><li><a href="mailto:contact@cafehugo-dijon.fr">contact@cafehugo-dijon.fr</a></li><li><a href="reservation.html">Réserver une table</a></li></ul></div>
-      <div><h4>Horaires</h4><ul><li>Lun – Sam : 7h30 – 1h</li><li>Dimanche : 8h30 – 22h</li></ul></div>
-    </div>
-    <p class="copy">© <span class="year">2026</span> Café Hugo · Dijon · L’abus d’alcool est dangereux pour la santé, à consommer avec modération.</p>
-  </div>
-</footer>
-<script src="js/main.js"></script>
+<footer class="pied"><div class="large">
+<div><img src="img/nom.svg" width="230" height="44" alt="Café Hugo"><p>2 place de la Libération, 21000 Dijon</p><p><a href="tel:+33380531969">03 80 53 19 69</a></p></div>
+<ul><li><a href="carte.html">La carte</a></li><li><a href="groupes.html">Groupes</a></li><li><a href="acces.html" aria-current=page>Nous trouver</a></li><li><a href="reservation.html">Réserver</a></li></ul>
+<div><p>Lundi au vendredi, de 7h30 à 1h</p><p>Samedi, de 8h à 1h</p><p>Dimanche, de 8h30 à 22h</p></div>
+<div class="bas"><p>L’abus d’alcool est dangereux pour la santé, à consommer avec modération.</p><p>Photo de la place : Benjamin Smith, <a href="https://commons.wikimedia.org/wiki/File:Dijon_-_Place_de_la_Lib%C3%A9ration_-_Nuit_-_03.jpg">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr">CC BY-SA 4.0</a>, recadrée et retouchée. Maquette réalisée par JVDesign68.</p></div>
+</div></footer>
 </body>
 </html>
