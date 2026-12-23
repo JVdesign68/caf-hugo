@@ -1,89 +1,86 @@
-// Café Hugo — scripts du site
-(function () {
+(() => {
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const cfg = window.HUGO || {};
+  if (cfg.maquette === false) $(".avis")?.remove();
+
   // Menu mobile
-  var burger = document.querySelector('.burger');
-  var nav = document.querySelector('.nav');
-  if (burger && nav) {
-    burger.addEventListener('click', function () {
-      var open = nav.classList.toggle('open');
-      burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+  const menu = $(".menu"), tiroir = $(".tiroir");
+  const ouvrir = (o) => { tiroir.classList.toggle("ouvert", o); menu.setAttribute("aria-expanded", o); menu.textContent = o ? "Fermer" : "Menu"; };
+  menu.addEventListener("click", () => ouvrir(!tiroir.classList.contains("ouvert")));
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && tiroir.classList.contains("ouvert")) { ouvrir(false); menu.focus(); } });
+
+  // Heure de Dijon, quel que soit le fuseau du visiteur
+  const p = Object.fromEntries(new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Paris", weekday: "short", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).formatToParts(new Date()).map((x) => [x.type, x.value]));
+  const jour = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(p.weekday), min = +p.hour * 60 + +p.minute;
+  const aujourdhui = `${p.year}-${p.month}-${p.day}`;
+  // Ouverture et fermeture en minutes, dimanche en premier (1500 = 1h du matin)
+  const H = [[510, 1320], [450, 1500], [450, 1500], [450, 1500], [450, 1500], [450, 1500], [480, 1500]];
+  const h = (m) => { m %= 1440; return Math.floor(m / 60) + "h" + (m % 60 ? String(m % 60).padStart(2, "0") : ""); };
+  const veille = H[(jour + 6) % 7];
+  let etat;
+  if (min < veille[1] - 1440) etat = "Ouvert jusqu’à " + h(veille[1]);
+  else if (min < H[jour][0]) etat = "Ouvre aujourd’hui à " + h(H[jour][0]);
+  else if (min < H[jour][1]) etat = "Ouvert jusqu’à " + h(H[jour][1]);
+  else etat = "Ouvre demain à " + h(H[(jour + 1) % 7][0]);
+  $$("[data-etat]").forEach((e) => (e.textContent = etat));
+  $$("[data-jours]").forEach((e) => e.classList.toggle("jour", e.dataset.jours.includes(jour)));
+
+  // Matin, midi, soir : l'onglet du moment s'ouvre en premier
+  const onglets = $$(".onglets button");
+  if (onglets.length) {
+    const choisir = (i, focus) => {
+      onglets.forEach((b, n) => { b.setAttribute("aria-selected", n === i); b.tabIndex = n === i ? 0 : -1; $("#" + b.getAttribute("aria-controls")).hidden = n !== i; });
+      $$(".journee .photo img").forEach((im, n) => im.classList.toggle("vu", n === i));
+      if (focus) onglets[i].focus();
+    };
+    onglets.forEach((b, i) => {
+      b.addEventListener("click", () => choisir(i));
+      b.addEventListener("keydown", (e) => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) choisir((i + d + 3) % 3, true); });
     });
+    choisir(min >= 300 && min < 690 ? 0 : min >= 690 && min < 1020 ? 1 : 2);
   }
 
-
-  // En-tête transparent sur la bannière d'accueil
-  var header = document.querySelector('.site-header.is-home');
-  if (header) {
-    var onScroll = function () { header.classList.toggle('scrolled', window.scrollY > 40 || (nav && nav.classList.contains('open'))); };
-    window.addEventListener('scroll', onScroll, { passive: true });
-    if (burger) burger.addEventListener('click', onScroll);
-    onScroll();
+  // Galerie en plein écran
+  const dlg = $("dialog");
+  if (dlg) {
+    const photos = $$(".mosaique button"), grand = $("img", dlg), txt = $("p", dlg);
+    let n = 0;
+    const voir = (i) => { n = (i + photos.length) % photos.length; const im = $("img", photos[n]); grand.src = im.src; grand.alt = im.alt; txt.textContent = im.alt; };
+    photos.forEach((b, i) => b.addEventListener("click", () => { voir(i); dlg.showModal(); }));
+    $("[data-av]", dlg).onclick = () => voir(n - 1);
+    $("[data-ap]", dlg).onclick = () => voir(n + 1);
+    $("[data-fin]", dlg).onclick = () => dlg.close();
+    dlg.addEventListener("keydown", (e) => { if (e.key === "ArrowRight") voir(n + 1); if (e.key === "ArrowLeft") voir(n - 1); });
+    let x0 = null;
+    dlg.addEventListener("touchstart", (e) => (x0 = e.touches[0].clientX), { passive: true });
+    dlg.addEventListener("touchend", (e) => { const d = e.changedTouches[0].clientX - x0; if (Math.abs(d) > 50) voir(n + (d < 0 ? 1 : -1)); });
   }
 
-  // Apparition au défilement
-  var els = document.querySelectorAll('.reveal');
-  if ('IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
-      });
-    }, { threshold: 0.12 });
-    els.forEach(function (el) { io.observe(el); });
-  } else {
-    els.forEach(function (el) { el.classList.add('visible'); });
-  }
-
-  // Onglets de la carte
-  var tabs = document.querySelectorAll('.menu-tabs button');
-  tabs.forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      tabs.forEach(function (b) { b.classList.remove('active'); b.setAttribute('aria-selected', 'false'); });
-      document.querySelectorAll('.menu-panel').forEach(function (p) { p.classList.remove('active'); });
-      btn.classList.add('active');
-      btn.setAttribute('aria-selected', 'true');
-      var panel = document.getElementById(btn.dataset.target);
-      if (panel) panel.classList.add('active');
-    });
-  });
-
-  // Année du footer
-  document.querySelectorAll('.year').forEach(function (el) { el.textContent = new Date().getFullYear(); });
-
-  // Formulaire de réservation : prépare un e-mail (site statique, pas de serveur)
-  var form = document.getElementById('resa-form');
-  if (form) {
-    var dateInput = form.querySelector('#date');
-    var today = new Date();
-    var iso = new Date(today.getTime() - today.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
-    if (dateInput) dateInput.min = iso;
-
-    form.addEventListener('submit', function (ev) {
-      ev.preventDefault();
-      var msg = document.getElementById('form-msg');
-      msg.className = 'form-msg';
-      if (!form.checkValidity()) {
-        msg.textContent = 'Merci de remplir tous les champs obligatoires.';
-        msg.classList.add('err');
-        form.reportValidity();
-        return;
-      }
-      var d = new FormData(form);
-      var dateFr = d.get('date').split('-').reverse().join('/');
-      var subject = 'Demande de réservation – ' + dateFr + ' à ' + d.get('heure') + ' – ' + d.get('couverts') + ' pers.';
-      var body =
-        'Bonjour,\n\nJe souhaite réserver une table au Café Hugo.\n\n' +
-        'Nom : ' + d.get('nom') + '\n' +
-        'Téléphone : ' + d.get('tel') + '\n' +
-        'E-mail : ' + d.get('email') + '\n' +
-        'Date : ' + dateFr + '\n' +
-        'Heure : ' + d.get('heure') + '\n' +
-        'Nombre de personnes : ' + d.get('couverts') + '\n' +
-        'Placement : ' + d.get('placement') + '\n' +
-        'Occasion / remarques : ' + (d.get('message') || '-') + '\n\nMerci !';
-      var to = form.dataset.email;
-      window.location.href = 'mailto:' + to + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
-      msg.textContent = 'Votre messagerie va s\u2019ouvrir avec la demande pré-remplie. Il ne reste qu\u2019à l\u2019envoyer ! Nous vous confirmons la réservation par téléphone ou e-mail.';
-      msg.classList.add('ok');
+  // Réservation
+  const f = $("#reservation");
+  if (f) {
+    const retour = $(".retour", f), btn = $("[type=submit]", f);
+    const dire = (t, souci) => { retour.textContent = t; retour.classList.toggle("souci", !!souci); };
+    f.date.min = aujourdhui;
+    const veut = new URLSearchParams(location.search).get("demande");
+    if (veut === "groupe") { f.demande.value = "Groupe de plus de 10"; f.couverts.value = 12; }
+    if (veut === "privatisation") f.demande.value = "Privatisation";
+    f.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (f.date.value === aujourdhui) return dire("Pour une table aujourd’hui, appelez-nous au 03 80 53 19 69.", true);
+      const d = new Date(f.date.value + "T12:00").toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" });
+      if (!cfg.sheetsUrl) return dire(`Démonstration : la demande pour le ${d} à ${f.heure.value} est bien remplie, mais rien n’a été envoyé et aucune table n’est réservée.`);
+      btn.disabled = true; dire("Envoi en cours");
+      try {
+        const r = await fetch(cfg.sheetsUrl, { method: "POST", body: new URLSearchParams(new FormData(f)) });
+        const j = await r.json();
+        if (!j.ok) throw new Error(j.erreur);
+        dire(cfg.maquette === false
+          ? `Demande reçue pour le ${d} à ${f.heure.value}. La table est réservée dès que nous vous l’avons confirmée.`
+          : `Démonstration : la demande pour le ${d} est arrivée dans le tableau de test. Aucune table n’est réservée.`);
+        f.reset();
+      } catch { dire("La demande n’est pas partie. Réessayez ou appelez-nous au 03 80 53 19 69.", true); }
+      btn.disabled = false;
     });
   }
 })();

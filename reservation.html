@@ -1,99 +1,63 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Réservations & contact – Café Hugo Dijon</title>
-<meta name="description" content="Réservez votre table au Café Hugo, place de la Libération à Dijon : formulaire, téléphone, modalités de réservation et groupes.">
-<meta property="og:title" content="Réservations & contact – Café Hugo Dijon">
-<meta property="og:description" content="Réservez votre table au Café Hugo, place de la Libération à Dijon : formulaire, téléphone, modalités de réservation et groupes.">
-<meta property="og:image" content="img/og-place-liberation-v2.jpg">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Réserver au Café Hugo à Dijon</title>
+<meta name="description" content="Demande de réservation en salle ou en terrasse au Café Hugo, place de la Libération à Dijon.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#6b1426">
+<meta property="og:title" content="Réserver au Café Hugo à Dijon">
+<meta property="og:description" content="Demande de réservation en salle ou en terrasse au Café Hugo, place de la Libération à Dijon.">
+<meta property="og:image" content="https://caf-hugo.jvdesign68.workers.dev/img/partage.jpg">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@500;600;700&display=swap">
-<link rel="stylesheet" href="css/style.css">
+<link rel="preload" href="fonts/marcellus.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css?v=1">
+<script src="js/config.js?v=1" defer></script>
+<script src="js/main.js?v=1" defer></script>
 </head>
 <body>
-<header class="site-header">
-  <div class="wrap">
-    <a class="logo" href="index.html">Café <span>Hugo</span></a>
-    <button class="burger" aria-label="Ouvrir le menu" aria-expanded="false">&#9776;</button>
-    <nav class="nav" aria-label="Navigation principale">
-      <ul><li><a href="index.html">Accueil</a></li><li><a href="carte.html">La carte</a></li><li><a href="acces.html">Nous trouver</a></li><li><a class="btn" href="reservation.html" aria-current="page">Réserver</a></li></ul>
-    </nav>
-  </div>
+<a class="evite" href="#contenu">Aller au contenu</a>
+<p class="avis">Maquette proposée par JVDesign68, ce n’est pas le site officiel. Carte et horaires à confirmer par le café.</p>
+<header class="tete"><div class="large">
+<button class="menu" aria-expanded="false" aria-controls="tiroir">Menu</button>
+<nav class="liens debut" aria-label="Le café"><a href="carte.html">La carte</a><a href="groupes.html">Groupes</a></nav>
+<a class="enseigne" href="index.html"><img src="img/enseigne.svg" width="160" height="190" alt="Café Hugo, accueil"></a>
+<nav class="liens fin" aria-label="Venir"><a href="acces.html">Nous trouver</a><a href="reservation.html" class="bouton" aria-current=page>Réserver</a></nav>
+</div>
+<nav class="tiroir" id="tiroir" aria-label="Menu mobile"><a href="index.html">Accueil</a><a href="carte.html">La carte</a><a href="groupes.html">Groupes</a><a href="acces.html">Nous trouver</a><a href="reservation.html" aria-current=page>Réserver</a></nav>
 </header>
-<main>
-
-<section class="hero page-hero hero-resa">
-  <div class="wrap"><p class="eyebrow">Réservations & contact</p><h1>Réserver une table</h1><p class="lead">En salle ou en terrasse, pour un déjeuner, un dîner ou un événement.</p></div>
-</section>
-<section class="alt">
-  <div class="wrap resa-grid">
-    <form class="resa reveal" id="resa-form" data-email="contact@cafehugo-dijon.fr" novalidate>
-      <h2>Votre demande</h2>
-      <div class="row">
-        <div class="field"><label for="nom">Nom *</label><input id="nom" name="nom" required autocomplete="name"></div>
-        <div class="field"><label for="tel">Téléphone *</label><input id="tel" name="tel" type="tel" required autocomplete="tel"></div>
-      </div>
-      <div class="field"><label for="email">E-mail *</label><input id="email" name="email" type="email" required autocomplete="email"></div>
-      <div class="row">
-        <div class="field"><label for="date">Date *</label><input id="date" name="date" type="date" required></div>
-        <div class="field"><label for="heure">Heure *</label><select id="heure" name="heure" required><option value="">Choisir…</option><option>12h00</option><option>12h15</option><option>12h30</option><option>12h45</option><option>13h00</option><option>13h30</option><option>19h00</option><option>19h30</option><option>20h00</option><option>20h30</option><option>21h00</option><option>21h30</option></select></div>
-      </div>
-      <div class="row">
-        <div class="field"><label for="couverts">Nombre de personnes *</label><select id="couverts" name="couverts" required><option value="1">1 personne</option><option value="2">2 personnes</option><option value="3">3 personnes</option><option value="4">4 personnes</option><option value="5">5 personnes</option><option value="6">6 personnes</option><option value="7">7 personnes</option><option value="8">8 personnes</option><option value="9">9 personnes</option><option value="10">10 personnes</option><option value="Plus de 10 (groupe)">Plus de 10 (groupe)</option></select></div>
-        <div class="field"><label for="placement">Placement</label><select id="placement" name="placement"><option>Indifférent</option><option>Terrasse</option><option>Salle</option></select></div>
-      </div>
-      <div class="field"><label for="message">Occasion, allergies, remarques</label><textarea id="message" name="message" placeholder="Anniversaire, chaise bébé, allergies…"></textarea></div>
-      <label class="check"><input type="checkbox" required> J’accepte que mes informations soient utilisées uniquement pour traiter ma réservation. *</label>
-      <button class="btn" type="submit">Envoyer ma demande</button>
-      <div class="form-msg" id="form-msg" role="status" aria-live="polite"></div>
-    </form>
-    <div>
-      <div class="side-box reveal">
-        <h3>Contact direct</h3>
-        <p>&#9742; <a href="tel:+33380000000">03 80 00 00 00</a></p>
-        <p>&#9993; <a href="mailto:contact@cafehugo-dijon.fr">contact@cafehugo-dijon.fr</a></p>
-        <p>&#9873; Place de la Libération, 21000 Dijon</p>
-        <p>Pour une réservation le jour même, appelez-nous directement.</p>
-      </div>
-      <div class="rules reveal">
-        <h3>Modalités de réservation</h3>
-        <ul>
-          <li><strong>Confirmation :</strong> votre réservation est validée après notre confirmation par téléphone ou e-mail.</li>
-          <li><strong>Retard :</strong> la table est gardée 15 minutes après l’heure prévue.</li>
-          <li><strong>Annulation :</strong> merci de nous prévenir au moins 24 h à l’avance.</li>
-          <li><strong>Groupes (+10 pers.) :</strong> menu groupe et devis sur demande, réservation par téléphone ou e-mail.</li>
-          <li><strong>Terrasse :</strong> selon la météo et les disponibilités, sans garantie.</li>
-          <li><strong>Privatisation :</strong> possible pour vos événements, contactez-nous.</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
-<section>
-  <div class="wrap faq">
-    <div class="section-title reveal"><h2>Questions fréquentes</h2></div>
-    <details><summary>Peut-on venir sans réservation ?</summary><p>Bien sûr ! La réservation est conseillée le week-end et aux beaux jours pour la terrasse.</p></details>
-    <details><summary>Acceptez-vous les chiens ?</summary><p>Oui, nos amis à quatre pattes sont les bienvenus en terrasse.</p></details>
-    <details><summary>Quels moyens de paiement acceptez-vous ?</summary><p>Carte bancaire, espèces, titres-restaurant et paiement sans contact.</p></details>
-    <details><summary>Proposez-vous des plats végétariens ?</summary><p>Oui, plusieurs plats de la carte sont végétariens ou peuvent être adaptés. Précisez-le lors de la réservation.</p></details>
-  </div>
-</section>
+<main id="contenu">
+<section class="ouverture"><div><h1>Réserver une table</h1><p>Envoyez votre demande, nous la confirmons par téléphone ou par e-mail. Pour aujourd’hui, appelez le <a href="tel:+33380531969">03 80 53 19 69</a>.</p></div><img src="img/oeufs.jpg" width="1000" height="800" alt="Œufs mayonnaise à la moutarde et salade"></section>
+<section class="large deux"><form id="reservation">
+<div class="plein"><label for="demande">Votre demande</label><select id="demande" name="demande"><option>Table</option><option>Groupe de plus de 10</option><option>Privatisation</option></select></div>
+<div><label for="date">Date</label><input id="date" name="date" type="date" required></div>
+<div><label for="heure">Heure</label><select id="heure" name="heure" required><option value="">Choisir</option><option>12h00</option><option>12h15</option><option>12h30</option><option>12h45</option><option>13h00</option><option>13h30</option><option>19h00</option><option>19h30</option><option>20h00</option><option>20h30</option><option>21h00</option><option>21h30</option></select></div>
+<div><label for="couverts">Personnes</label><input id="couverts" name="couverts" type="number" min="1" max="200" value="2" inputmode="numeric" required></div>
+<div><label for="placement">Placement</label><select id="placement" name="placement"><option>Sans préférence</option><option>Terrasse</option><option>Salle</option></select></div>
+<div class="plein"><label for="nom">Nom</label><input id="nom" name="nom" autocomplete="name" required></div>
+<div><label for="tel">Téléphone</label><input id="tel" name="tel" type="tel" autocomplete="tel" required></div>
+<div><label for="email">E-mail</label><input id="email" name="email" type="email" autocomplete="email" required></div>
+<div class="plein"><label for="message">Message (facultatif)</label><textarea id="message" name="message" placeholder="Anniversaire, chaise bébé, plat végétarien"></textarea></div>
+<div class="piege" aria-hidden="true"><label for="site">Ne pas remplir</label><input id="site" name="site" tabindex="-1" autocomplete="off"></div>
+<label class="accord plein"><input type="checkbox" required><span>J’accepte que ces informations servent à traiter ma réservation, et seulement à cela.</span></label>
+<div class="plein"><button class="bouton" type="submit">Envoyer ma demande</button></div>
+<p class="retour plein" role="status"></p>
+</form>
+<div><h2>Bon à savoir</h2>
+<details open><summary>Quand ma table est-elle réservée ?</summary><p>Dès que nous vous l’avons confirmée par téléphone ou par e-mail.</p></details>
+<details><summary>Et si je suis en retard ou que j’annule ?</summary><p>Nous gardons la table 15 minutes. Pour annuler, prévenez-nous au moins 24 heures à l’avance.</p></details>
+<details><summary>La terrasse est-elle garantie ?</summary><p>Non, elle dépend de la météo et des places disponibles.</p></details>
+<details><summary>Peut-on venir sans réserver ?</summary><p>Oui. Mieux vaut réserver le week-end, et aux beaux jours pour la terrasse.</p></details>
+<details><summary>Les chiens sont-ils acceptés ?</summary><p>Oui, en terrasse.</p></details>
+<details><summary>Comment peut-on payer ?</summary><p>Par carte, sans contact, en espèces ou en titres-restaurant.</p></details>
+</div></section>
 </main>
-<footer class="site-footer">
-  <div class="wrap">
-    <div class="footer-grid">
-      <div><h4>Café Hugo</h4><p>Café, brasserie et terrasse au cœur de Dijon, face au Palais des Ducs.</p></div>
-      <div><h4>Nous trouver</h4><ul><li>Place de la Libération, 21000 Dijon</li><li><a href="acces.html">Plan d’accès</a></li></ul></div>
-      <div><h4>Contact</h4><ul><li><a href="tel:+33380000000">03 80 00 00 00</a></li><li><a href="mailto:contact@cafehugo-dijon.fr">contact@cafehugo-dijon.fr</a></li><li><a href="reservation.html">Réserver une table</a></li></ul></div>
-      <div><h4>Horaires</h4><ul><li>Lun – Sam : 7h30 – 1h</li><li>Dimanche : 8h30 – 22h</li></ul></div>
-    </div>
-    <p class="copy">© <span class="year">2026</span> Café Hugo · Dijon · L’abus d’alcool est dangereux pour la santé, à consommer avec modération.</p>
-  </div>
-</footer>
-<script src="js/main.js"></script>
+<footer class="pied"><div class="large">
+<div><img src="img/nom.svg" width="230" height="44" alt="Café Hugo"><p>2 place de la Libération, 21000 Dijon</p><p><a href="tel:+33380531969">03 80 53 19 69</a></p></div>
+<ul><li><a href="carte.html">La carte</a></li><li><a href="groupes.html">Groupes</a></li><li><a href="acces.html">Nous trouver</a></li><li><a href="reservation.html" aria-current=page>Réserver</a></li></ul>
+<div><p>Lundi au vendredi, de 7h30 à 1h</p><p>Samedi, de 8h à 1h</p><p>Dimanche, de 8h30 à 22h</p></div>
+<div class="bas"><p>L’abus d’alcool est dangereux pour la santé, à consommer avec modération.</p><p>Photo de la place : Benjamin Smith, <a href="https://commons.wikimedia.org/wiki/File:Dijon_-_Place_de_la_Lib%C3%A9ration_-_Nuit_-_03.jpg">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr">CC BY-SA 4.0</a>, recadrée et retouchée. Maquette réalisée par JVDesign68.</p></div>
+</div></footer>
 </body>
 </html>
