@@ -146,6 +146,6 @@ sup{line-height:0;font-size:.65em}
  .affiche>img{height:calc(100svh - 150px);min-height:520px;object-position:28% 50%}.affiche p{font-size:18px}
  .raccourcis .large{grid-template-columns:1fr 1fr;padding-inline:0}.raccourcis a{padding:22px 20px;border:0;border-bottom:1px solid var(--trait)}.raccourcis a:last-child{border-right:0}.raccourcis a:nth-child(odd){border-right:1px solid var(--trait)}.raccourcis strong{font-size:24px}.raccourcis span{font-size:15px;line-height:1.35;display:block}
  .histoire,.journee,.groupe .large,.heures,.ouverture .large,.moitie{grid-template-columns:minmax(0,1fr)}
- .journee .photo{margin-inline:calc(var(--marge)*-1)}.histoire img{margin-inline:calc(var(--marge)*-1);width:100vw;max-width:none}
+ .journee .photo{margin-inline:calc(var(--marge)*-1)}.histoire img{margin-inline:calc(var(--marge)*-1);width:calc(100% + var(--marge)*2);max-width:none}
  .ouverture img,.moitie img{height:46vh;order:0}.moitie .large{padding-left:var(--marge)}
 }
