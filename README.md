@@ -16,4 +16,4 @@ Site statique : 5 pages HTML, `css/`, `js/`, `img/`, `fonts/`. Déployé par Clo
 Après une modification de `css/` ou `js/`, augmenter `?v=` dans les pages HTML.
 
 Photo de la place : Benjamin Smith, Wikimedia Commons, CC BY-SA 4.0. Garder le crédit.
-Polices : EB Garamond et Albert Sans, licence SIL OFL.
+Polices : Oswald et Montserrat, licence SIL OFL.
